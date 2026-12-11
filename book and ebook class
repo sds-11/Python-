@@ -1,0 +1,33 @@
+Class 1: Book
+- Constructor: title, author, price
+- Method display() – book ki details return kare.
+Class 2: EBook(Book)
+- Constructor: title, author, price, file_size
+- Parent constructor ko super() se call karo.
+- display() method override karo.
+- Book ki details ke saath file size bhi return karo.
+
+
+
+
+
+class Book :
+    def __init__(self, title , author , price):
+        self.title = title
+        self.author = author 
+        self.price = price
+
+    def display(self):
+        return self.title , self.author , self.price
+         
+
+class EBook(Book):
+    def __init__(self, title , author , price , file_size):
+        super().__init__(title , author , price)
+        self.file_size = file_size
+
+    def display(self):
+        return (f"Title : {self.title}. \n Author : {self.author}. \n Price : {self.price}. \n File size : {self.file_size} KB.")
+
+eb = EBook('Basic Python', 'Jhon' ,500 ,599)
+print(eb.display())
