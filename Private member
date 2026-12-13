@@ -1,0 +1,44 @@
+# Problem Statement
+# Ek BankAccount class banao jo account balance ko protect kare.
+
+# Class: BankAccount
+# 1. Constructor:
+#    - account_holder
+#    - balance
+# 2. Balance ko private attribute __balance mein store karna hai.
+# 3. get_balance() method:
+#    - Current balance return kare.
+# 4. deposit(amount) method:
+#    - Amount positive ho toh balance mein add karo.
+#    - Negative ya zero amount accept mat karo.
+# 5. withdraw(amount) method:
+#    - Amount positive aur available balance ke andar ho toh withdraw karo.
+#    - Insufficient balance hone par "Insufficient Balance" return karo.
+
+
+class BankAccount:
+    def __init__(self,account_holder , balance):
+        self.account_holder = account_holder
+        self.__balance = balance
+
+    def get_balance(self):
+        return (f"Current balance is {self.__balance} Rupees.")
+
+    def deposite(self,amount):
+        if amount > 0 :
+            self.__balance = self.__balance + amount
+            return (f"Updated balnce : {self.__balance} Rupees.")
+
+    def withdraw(self,amount):
+        if amount <= self.__balance and amount > 0  :
+            self.__balance = self.__balance - amount
+            return (f"The remaining amount after withdrawal is : {self.__balance} Rupees.")
+        else:
+            return("Insufficient Balance")
+
+account = BankAccount("RAHUL" , 50000)
+print(account.get_balance())
+print(account.deposite(10000))
+print(account.withdraw(5000))
+
+    
