@@ -1,0 +1,63 @@
+# Problem Statement
+# Ek parent class Shape aur uski 3 child classes banao:
+
+# 1. Shape
+# - Method: area()
+# - Default return: "Area not defined"
+# 2. Rectangle(Shape)
+# - Constructor: length, breadth
+# - area() override karo.
+# - Rectangle ka area return karo.
+# 3. Circle(Shape)
+# - Constructor: radius
+# - area() override karo.
+# - Circle ka area return karo. (\(\pi = 3.14\))
+# 4. Triangle(Shape)
+# - Constructor: base, height
+# - area() override karo.
+# - Triangle ka area return karo.
+
+
+
+
+class Shape:
+    def __init__(self):
+        pass
+    
+    def area(self):
+        return "Area not defined"
+
+class Rectangle(Shape):
+    def __init__(self, length , breadth):
+        super().__init__()
+        self.length = length 
+        self.breadth = breadth
+        
+    def area(self):
+         return ( self.length * self.breadth) 
+
+class Circle(Shape):
+    def __init__(self, radius):
+        super().__init__()
+        self.radius = radius
+
+    def area(self):
+        return (3.14 * self.radius * self.radius)
+
+class Triangle(Shape):
+    def __init__(self,base,height):
+        super().__init__()
+        self.base = base 
+        self.height = height 
+
+    def area(self):
+        return (0.5 * self.base * self.height) 
+
+s = Shape()
+print(s.area())
+r = Rectangle(2,4)
+print(r.area())
+c = Circle(3)
+print(c.area())
+t = Triangle(2,10)
+print(t.area())
