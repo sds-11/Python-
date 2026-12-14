@@ -1,0 +1,57 @@
+# Problem Statement
+# Ek payment processing system banao jisme different payment methods honge, lekin sabka basic structure same hoga.
+
+# 1. Parent class: Payment
+# - ABC se inherit karna hai.
+# - __init__(amount) constructor banana hai.
+# - process_payment() ko abstract method banana hai.
+# 2. Child class: UPIPayment(Payment)
+# - Constructor: amount, upi_id
+# - super() use karna hai.
+# - process_payment() override karna hai.
+# - Return: "UPI payment of ₹amount processed successfully."
+# 3. Child class: CardPayment(Payment)
+# - Constructor: amount, card_holder
+# - super() use karna hai.
+# - process_payment() override karna hai.
+# - Return: "Card payment of ₹amount processed successfully."
+
+
+from abc import ABC, abstractmethod
+
+class Payment(ABC):
+
+   
+    def __init__(self, amount):
+        self.amount = amount 
+        
+    @abstractmethod
+    def process_payment(self):
+        pass
+
+class UPIPayment(Payment):
+    def __init__(self, amount , upi_id):
+        super().__init__(amount)
+        self.upi_id = upi_id
+
+    def process_payment(self):
+        return (f"UPI payment of ₹{self.amount} processed successfully.")
+
+class CardPayment(Payment):
+    def __init__(self , amount , card_holder):
+        super().__init__(amount)
+        self.card_holder = card_holder
+
+
+    def process_payment(self):
+        return (f"Card payment of ₹{self.amount} processed successfully.")
+
+
+
+p = UPIPayment(50000,6767)
+print(p.process_payment())
+c = CardPayment(70000,"YOU")
+print(c.process_payment())
+
+
+
