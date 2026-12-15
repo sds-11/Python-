@@ -1,0 +1,54 @@
+# Multiple Inheritance + MRO
+
+# Concepts to use
+# 1. Multiple Inheritance
+# 2. super()
+# 3. Method Resolution Order (MRO)
+# 4. Method Overriding
+# Your task
+# Ek employee management system banana hai.
+
+# 1. Parent Class: PersonalInfo
+# - Constructor mein name aur age store karo.
+# - Method personal_details() banao jo name aur age return kare.
+# 2. Parent Class: JobInfo
+# - Constructor mein department aur salary store karo.
+# - Method job_details() banao jo department aur salary return kare.
+# 3. Child Class: Employee
+# - PersonalInfo aur JobInfo dono se inherit kare.
+# - Constructor mein name, age, department, salary accept kare.
+# - employee_details() method banao jo saari details return kare.
+
+
+class PersonalInfo:
+    def __init__(self, name , age ,**kwargs):
+        self.name = name
+        self.age = age
+        super().__init__(**kwargs)
+
+    def personal_details(self):
+        return self.name , self.age
+        
+
+class JobInfo:
+    def __init__(self, department , salary, **kwargs ):
+        self.department = department 
+        self.salary = salary
+        super().__init__(**kwargs)
+
+    def job_details(self):
+        return self.department , self.salary
+
+
+class Employee(PersonalInfo , JobInfo):
+    def __init__(self, name , age , department , salary ):
+        pass
+        super().__init__(name = name , age = age  , department = department , salary = salary)
+
+    def employee_details(self):
+        return (f"{self.name}\n{self.age}\n{self.department}\n{self.salary}")
+
+
+e = Employee("Rahul",25, "CY-IOT" , 70000)
+print(e.employee_details())
+
