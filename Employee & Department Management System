@@ -1,0 +1,36 @@
+
+
+# Task: Create two classes: Department and Employee.
+# Requirements
+# 1. Department class
+# - Constructor should accept department_name and location.
+# - Create a method department_details() that returns both values.
+# 2. Employee class
+# - Constructor should accept name, age and department_name, location.
+# - Inside Employee, create a Department object using Composition.
+# - Create a method employee_details() that returns:
+#   - Employee name
+#   - Employee age
+#   - Department name
+#   - Department location
+
+
+class Department:
+    def __init__(self , department_name , location):
+        self.department_name = department_name 
+        self.location = location
+
+    def department_details(self):
+        return f"{self.department_name}\nLocation: {self.location}"
+
+class Employee:
+    def __init__(self , name , age , department_name , location):
+        self.department = Department(department_name , location)
+        self.name = name 
+        self.age = age
+
+    def employee_details(self):
+        return f"Employee name: {self.name}\nEmployee age: {self.age}\nDepartment name: {self.department.department_details()}"
+
+e = Employee("Sunil" , 24 , "CY-IOT" , "Banglore")
+print(e.employee_details())
