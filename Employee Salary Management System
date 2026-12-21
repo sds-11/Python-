@@ -1,0 +1,39 @@
+
+# Ek Employee class banao jisme:
+# 1. Constructor mein name aur salary initialize karo.
+# 2. Salary ko internal attribute _salary mein store karo.
+# 3. @property ka use karke salary access karne ka method banao.
+# 4. @salary.setter ka use karke salary update karne ka method banao.
+# 5. Setter mein condition lagao:
+#    - Salary positive honi chahiye.
+#    - Agar salary zero ya negative ho, toh "Invalid Salary" print hona chahiye.
+# 6. Ek normal method employee_details() banao jo employee ka name aur salary display kare.
+
+
+
+class Employee :
+    def __init__(self,name, salary):
+        self.name = name 
+        self._salary = salary
+
+    @property 
+    def salary(self):
+        return self._salary
+
+    @salary.setter 
+    def salary(self, value):
+        if value >= 0:
+            self._salary = value 
+        else:
+            print("Invalid Salary!")
+
+    def employee_details(self):
+        return f"{self.name}\n{self._salary}"
+        
+        
+e = Employee("ABC" , 8)
+e.salary = 98000
+print(e.employee_details())
+
+e.salary = -3432
+
