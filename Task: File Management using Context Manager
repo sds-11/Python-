@@ -1,0 +1,22 @@
+
+# Ek FileManager class banao:
+# 1. __enter__() method file open kare.
+# 2. __exit__() method file automatically close kare.
+# 3. with statement ka use karo.
+# 4. File mein "Welcome to Python OOP" write karo.
+# 5. File ka content read karke print karo.
+# Hint: Python ke open(), write(), read() aur close() methods use honge.
+
+class FileManager:
+    def __enter__(self):
+        self.file = open("FileManager", "w+")
+        return self.file
+
+    def __exit__(self, exe_type , exe_value , traceback ):
+        self.file.close()
+
+with FileManager() as obj:
+    obj.write("Welcome to python OOP")
+    obj.seek(0)
+    print(obj.read())
+    
