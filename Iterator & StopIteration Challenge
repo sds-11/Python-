@@ -1,0 +1,52 @@
+
+
+
+
+
+# Problem Statement:
+
+# Write a Python program to create a list of 10 numbers and perform the following operations using Iterators.
+
+# Requirements:
+# 1. Create a list containing numbers from 1 to 10.
+# 2. Convert the list into an iterator using iter().
+# 3. Use a for loop to print all even numbers.
+# 4. Create a fresh iterator from the same list.
+# 5. Use next() to print the first 3 elements.
+# 6. Try accessing the next elements until the iterator is exhausted.
+# 7. Handle the StopIteration exception using try-except.
+
+
+number = list(range(1,11))
+result = iter(number)
+
+print("Even numbers are: ")
+for x in result:
+    if x % 2 == 0:
+        
+        print(x)
+
+value = iter(number)
+print("First three numbers are: ")
+print(next(value))
+print(next(value))
+print(next(value))
+
+try:
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+    print(next(value))
+
+except StopIteration :
+    print("List is already completed !!")
+
+
+
