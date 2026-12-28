@@ -1,0 +1,35 @@
+# Problem Statement:
+
+# Create a custom decorator named calculate_time that adds extra functionality to a function.
+
+# Requirements:
+# 1. Create a decorator named calculate_time.
+# 2. Inside it, create a wrapper() function.
+# 3. Print "Function execution started" before calling the original function.
+# 4. Execute the original function.
+# 5. Print "Function execution completed" after calling it.
+# 6. Apply the decorator to a function named display().
+# 7. The display() function should print "Welcome to Python OOP".
+# 8. Call the decorated function.
+
+
+def calculate_time(func):
+
+    def wrapper():
+        print("Function execution started.")
+
+        func()
+
+        print("Function executoin completed.")
+
+    return wrapper
+
+@calculate_time
+def display():
+    print("Welcome to Python OOP")
+
+
+display()
+
+
+
