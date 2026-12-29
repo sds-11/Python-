@@ -1,0 +1,37 @@
+
+
+# Ek Python program banao jo student ki information aur uske marks manage kare.
+# Requirements
+# 1. student_info() naam ka function banao.
+# 2. Function mein **kwargs use karke student ki information accept karo.
+# 3. Student ka name, age aur branch print karo.
+# 4. calculate_marks() naam ka function banao.
+# 5. Is function mein *args use karke multiple subject marks accept karo.
+# 6. Sabhi marks ka total calculate karo.
+# 7. Marks ka average calculate karo.
+# 8. Dono functions ko call karke output display karo.
+
+def student_info(**kwargs):
+    print("Student Information: ")
+    print(kwargs["name"])
+    print(kwargs["age"])
+    print(kwargs["Branch"])
+
+def calculate_marks(*args):
+    print("Marks: ")
+    print(args)
+    total = 0
+    average = 0 
+    
+    for x in args:
+       
+        total = total + x 
+    print( total)
+        
+    average = total/len(args)
+    print(average)
+ 
+student_info(name = "Rahul " , age = 20 , Branch = "IoT")
+calculate_marks(80,90,70,75)
+
+
