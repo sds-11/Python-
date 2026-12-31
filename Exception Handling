@@ -1,0 +1,71 @@
+
+# Question: Bank Account Management System
+# Ek Python program banao jo bank account mein deposit aur withdrawal manage kare using Exception Handling.
+
+# Requirements:
+# 1. BankAccount naam ki class banao.
+# 2. Constructor mein account holder ka name aur initial balance initialize karo.
+# 3. deposit(amount) method banao.
+#    - Amount zero ya negative ho toh ValueError raise karo.
+#    - Otherwise balance update karo.
+# 4. withdraw(amount) method banao.
+#    - Amount zero ya negative ho toh ValueError raise karo.
+#    - Balance se zyada amount withdraw karne par custom exception message print karo.
+# 5. try-except use karke errors handle karo.
+# 6. else use karke successful transaction ka message print karo.
+# 7. finally use karke "Transaction process completed." print karo.
+# 8. Final balance display karo.
+
+class BankAccount:
+    def __init__(self, name , initial_balance):
+        self.name = name 
+        self.initial_balance = initial_balance
+        self.balance = initial_balance
+
+    def deposit(self, amount):
+        try:
+
+            if amount<=0 :
+                raise ValueError("Invalid Amount")
+
+            else:
+                self.balance = self.balance + amount
+
+        except ValueError as e:
+            print(e)
+        else:
+            print("Successfull transaction")
+
+        return self.balance
+
+    def withdraw(self, amount):
+        try:
+
+            if amount == 0 or amount < 0 :
+                raise ValueError("Invalid withdrawal amount")
+
+            elif amount > self.balance:
+                raise ValueError("Insufficient amount entered")
+            else:
+                self.balance = self.balance - amount
+
+        except ValueError as e :
+            print(e)
+
+        else :
+            print("Successfull transaction")
+
+        finally:
+            print("Transaction process completed")
+        return self.balance 
+
+ba = BankAccount("Rahul" , 90)
+print(f"For input = 22\n {ba.deposit(22)}\n")
+print(f"For input = 30\n {ba.withdraw(30)}\n")
+print(f"For input = 100\n {ba.withdraw(100)}\n")
+print(f"For input = -20\n {ba.withdraw(-20)}\n")
+print(f"For input = 0\n {ba.withdraw(0)}\n")
+
+        
+        
+         
